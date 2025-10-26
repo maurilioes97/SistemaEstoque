@@ -1,0 +1,11 @@
+# Pasta de configurações pessoais do Visual Studio
+.vs/
+
+# Resultados de Compilação (Lixo do Compilador)
+[Bb]in/
+[Oo]bj/
+
+# Arquivos de usuário (não devem ser compartilhados)
+*.user
+*.userosscache
+*.suo
