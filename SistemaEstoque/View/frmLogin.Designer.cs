@@ -38,7 +38,7 @@
             // lblLogin
             // 
             lblLogin.AutoSize = true;
-            lblLogin.Location = new Point(76, 116);
+            lblLogin.Location = new Point(342, 255);
             lblLogin.Name = "lblLogin";
             lblLogin.Size = new Size(46, 20);
             lblLogin.TabIndex = 0;
@@ -47,7 +47,7 @@
             // lblSenha
             // 
             lblSenha.AutoSize = true;
-            lblSenha.Location = new Point(76, 150);
+            lblSenha.Location = new Point(342, 306);
             lblSenha.Name = "lblSenha";
             lblSenha.Size = new Size(49, 20);
             lblSenha.TabIndex = 1;
@@ -55,24 +55,25 @@
             // 
             // txtLogin
             // 
-            txtLogin.Location = new Point(140, 113);
+            txtLogin.Location = new Point(406, 255);
             txtLogin.Name = "txtLogin";
-            txtLogin.Size = new Size(125, 27);
+            txtLogin.Size = new Size(269, 27);
             txtLogin.TabIndex = 2;
             // 
             // txtSenha
             // 
-            txtSenha.Location = new Point(140, 143);
+            txtSenha.Location = new Point(406, 303);
             txtSenha.Name = "txtSenha";
-            txtSenha.Size = new Size(125, 27);
+            txtSenha.Size = new Size(269, 27);
             txtSenha.TabIndex = 3;
             txtSenha.UseSystemPasswordChar = true;
+            txtSenha.TextChanged += txtSenha_TextChanged;
             // 
             // btnLogin
             // 
-            btnLogin.Location = new Point(79, 173);
+            btnLogin.Location = new Point(342, 360);
             btnLogin.Name = "btnLogin";
-            btnLogin.Size = new Size(186, 29);
+            btnLogin.Size = new Size(333, 65);
             btnLogin.TabIndex = 4;
             btnLogin.Text = "Entrar";
             btnLogin.UseVisualStyleBackColor = true;
@@ -82,14 +83,15 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(982, 753);
             Controls.Add(btnLogin);
             Controls.Add(txtSenha);
             Controls.Add(txtLogin);
             Controls.Add(lblSenha);
             Controls.Add(lblLogin);
             Name = "frmLogin";
-            Text = "frmLogin";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Login Estoque de Peças";
             ResumeLayout(false);
             PerformLayout();
         }

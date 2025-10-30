@@ -45,7 +45,7 @@
             // 
             // btnAtualizar
             // 
-            btnAtualizar.Location = new Point(36, 55);
+            btnAtualizar.Location = new Point(876, 5);
             btnAtualizar.Name = "btnAtualizar";
             btnAtualizar.Size = new Size(94, 29);
             btnAtualizar.TabIndex = 0;
@@ -56,12 +56,12 @@
             // gpTotalDeItensEstoque
             // 
             gpTotalDeItensEstoque.Controls.Add(lblTotalItens);
-            gpTotalDeItensEstoque.Location = new Point(36, 99);
+            gpTotalDeItensEstoque.Location = new Point(12, 12);
             gpTotalDeItensEstoque.Name = "gpTotalDeItensEstoque";
-            gpTotalDeItensEstoque.Size = new Size(210, 106);
+            gpTotalDeItensEstoque.Size = new Size(213, 93);
             gpTotalDeItensEstoque.TabIndex = 1;
             gpTotalDeItensEstoque.TabStop = false;
-            gpTotalDeItensEstoque.Text = "Total de itens em estoque";
+            gpTotalDeItensEstoque.Text = "Total de Itens em Estoque:";
             // 
             // lblTotalItens
             // 
@@ -75,12 +75,12 @@
             // groupBox1
             // 
             groupBox1.Controls.Add(lblAlertasEstoque);
-            groupBox1.Location = new Point(36, 249);
+            groupBox1.Location = new Point(15, 111);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(210, 106);
+            groupBox1.Size = new Size(210, 92);
             groupBox1.TabIndex = 2;
             groupBox1.TabStop = false;
-            groupBox1.Text = "Peças com estoque baixo";
+            groupBox1.Text = "Peças Com Estoque Baixo:";
             // 
             // lblAlertasEstoque
             // 
@@ -94,46 +94,46 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(252, 45);
+            label1.Location = new Point(262, 17);
             label1.Name = "label1";
-            label1.Size = new Size(174, 20);
+            label1.Size = new Size(177, 20);
             label1.TabIndex = 3;
-            label1.Text = "Alertas de estoque baixo";
+            label1.Text = "Alertas de Estoque Baixo:";
             // 
             // dgvAlertas
             // 
             dgvAlertas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvAlertas.Location = new Point(252, 68);
+            dgvAlertas.Location = new Point(262, 40);
             dgvAlertas.Name = "dgvAlertas";
             dgvAlertas.ReadOnly = true;
             dgvAlertas.RowHeadersWidth = 51;
-            dgvAlertas.Size = new Size(522, 166);
+            dgvAlertas.Size = new Size(689, 306);
             dgvAlertas.TabIndex = 4;
             // 
             // dgvHistorico
             // 
             dgvHistorico.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvHistorico.Location = new Point(252, 266);
+            dgvHistorico.Location = new Point(262, 385);
             dgvHistorico.Name = "dgvHistorico";
             dgvHistorico.ReadOnly = true;
             dgvHistorico.RowHeadersWidth = 51;
-            dgvHistorico.Size = new Size(522, 166);
+            dgvHistorico.Size = new Size(708, 356);
             dgvHistorico.TabIndex = 5;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(252, 243);
+            label2.Location = new Point(262, 362);
             label2.Name = "label2";
-            label2.Size = new Size(168, 20);
+            label2.Size = new Size(171, 20);
             label2.TabIndex = 6;
-            label2.Text = "Últimas movimentações";
+            label2.Text = "Últimas Movimentações:";
             // 
             // frmDashboard
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(982, 753);
             Controls.Add(label2);
             Controls.Add(dgvHistorico);
             Controls.Add(dgvAlertas);
@@ -142,8 +142,9 @@
             Controls.Add(gpTotalDeItensEstoque);
             Controls.Add(btnAtualizar);
             Name = "frmDashboard";
-            Text = "frmDashboard";
-            Shown += frmDashboard_Shown;
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Dashboard Estoque de Peças";
+            Load += frmDashboard_Load;
             gpTotalDeItensEstoque.ResumeLayout(false);
             gpTotalDeItensEstoque.PerformLayout();
             groupBox1.ResumeLayout(false);

@@ -38,13 +38,15 @@
             btnSalvar = new Button();
             btnExcluir = new Button();
             dgvUsuarios = new DataGridView();
+            groupBox1 = new GroupBox();
             ((System.ComponentModel.ISupportInitialize)dgvUsuarios).BeginInit();
+            groupBox1.SuspendLayout();
             SuspendLayout();
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(107, 69);
+            label1.Location = new Point(32, 98);
             label1.Name = "label1";
             label1.Size = new Size(50, 20);
             label1.TabIndex = 0;
@@ -53,7 +55,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(111, 106);
+            label2.Location = new Point(36, 131);
             label2.Name = "label2";
             label2.Size = new Size(46, 20);
             label2.TabIndex = 1;
@@ -62,7 +64,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(107, 146);
+            label3.Location = new Point(33, 164);
             label3.Name = "label3";
             label3.Size = new Size(49, 20);
             label3.TabIndex = 2;
@@ -70,29 +72,29 @@
             // 
             // txtNome
             // 
-            txtNome.Location = new Point(163, 66);
+            txtNome.Location = new Point(88, 91);
             txtNome.Name = "txtNome";
-            txtNome.Size = new Size(379, 27);
+            txtNome.Size = new Size(374, 27);
             txtNome.TabIndex = 3;
             // 
             // txtLogin
             // 
-            txtLogin.Location = new Point(163, 103);
+            txtLogin.Location = new Point(88, 124);
             txtLogin.Name = "txtLogin";
-            txtLogin.Size = new Size(379, 27);
+            txtLogin.Size = new Size(374, 27);
             txtLogin.TabIndex = 4;
             // 
             // txtSenha
             // 
-            txtSenha.Location = new Point(163, 143);
+            txtSenha.Location = new Point(88, 157);
             txtSenha.Name = "txtSenha";
-            txtSenha.Size = new Size(379, 27);
+            txtSenha.Size = new Size(374, 27);
             txtSenha.TabIndex = 5;
             txtSenha.UseSystemPasswordChar = true;
             // 
             // btnNovo
             // 
-            btnNovo.Location = new Point(244, 189);
+            btnNovo.Location = new Point(164, 201);
             btnNovo.Name = "btnNovo";
             btnNovo.Size = new Size(98, 29);
             btnNovo.TabIndex = 6;
@@ -102,7 +104,7 @@
             // 
             // btnSalvar
             // 
-            btnSalvar.Location = new Point(348, 189);
+            btnSalvar.Location = new Point(268, 201);
             btnSalvar.Name = "btnSalvar";
             btnSalvar.Size = new Size(94, 29);
             btnSalvar.TabIndex = 7;
@@ -112,7 +114,7 @@
             // 
             // btnExcluir
             // 
-            btnExcluir.Location = new Point(448, 189);
+            btnExcluir.Location = new Point(368, 201);
             btnExcluir.Name = "btnExcluir";
             btnExcluir.Size = new Size(94, 29);
             btnExcluir.TabIndex = 8;
@@ -123,36 +125,47 @@
             // dgvUsuarios
             // 
             dgvUsuarios.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvUsuarios.Location = new Point(111, 256);
+            dgvUsuarios.Location = new Point(33, 236);
             dgvUsuarios.Name = "dgvUsuarios";
             dgvUsuarios.ReadOnly = true;
             dgvUsuarios.RowHeadersWidth = 51;
-            dgvUsuarios.Size = new Size(431, 156);
+            dgvUsuarios.Size = new Size(429, 485);
             dgvUsuarios.TabIndex = 9;
             dgvUsuarios.CellClick += dgvUsuarios_CellClick;
+            // 
+            // groupBox1
+            // 
+            groupBox1.Controls.Add(txtNome);
+            groupBox1.Controls.Add(dgvUsuarios);
+            groupBox1.Controls.Add(label1);
+            groupBox1.Controls.Add(btnExcluir);
+            groupBox1.Controls.Add(txtLogin);
+            groupBox1.Controls.Add(btnSalvar);
+            groupBox1.Controls.Add(label2);
+            groupBox1.Controls.Add(btnNovo);
+            groupBox1.Controls.Add(txtSenha);
+            groupBox1.Controls.Add(label3);
+            groupBox1.Location = new Point(244, 12);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new Size(497, 729);
+            groupBox1.TabIndex = 10;
+            groupBox1.TabStop = false;
             // 
             // frmCadastroUsuario
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Controls.Add(dgvUsuarios);
-            Controls.Add(btnExcluir);
-            Controls.Add(btnSalvar);
-            Controls.Add(btnNovo);
-            Controls.Add(txtSenha);
-            Controls.Add(txtLogin);
-            Controls.Add(txtNome);
-            Controls.Add(label3);
-            Controls.Add(label2);
-            Controls.Add(label1);
+            ClientSize = new Size(982, 753);
+            Controls.Add(groupBox1);
             Name = "frmCadastroUsuario";
-            Text = "frmCadastroUsuario";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Cadastrar Usuarios";
             FormClosed += frmCadastroUsuario_FormClosed;
-            Shown += frmCadastroUsuario_Shown;
+            Load += frmCadastroUsuario_Load;
             ((System.ComponentModel.ISupportInitialize)dgvUsuarios).EndInit();
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
@@ -167,5 +180,6 @@
         private Button btnSalvar;
         private Button btnExcluir;
         private DataGridView dgvUsuarios;
+        private GroupBox groupBox1;
     }
 }

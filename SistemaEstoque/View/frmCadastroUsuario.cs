@@ -27,7 +27,7 @@ namespace SistemaEstoque
         }
 
         // LIGAR NO DESIGNER: Evento 'Shown'
-        private void frmCadastroUsuario_Shown(object sender, EventArgs e)
+        private void frmCadastroUsuario_Load(object sender, EventArgs e)
         {
             CarregarUsuarios();
         }
@@ -40,7 +40,8 @@ namespace SistemaEstoque
                 var usuarios = _controller.ListarUsuarios();
 
                 // Formata para o grid, NUNCA mostrando a senha
-                var displayList = usuarios.Select(u => new {
+                var displayList = usuarios.Select(u => new
+                {
                     ID = u.IdUsuario,
                     Nome = u.Nome,
                     Login = u.Login
@@ -158,5 +159,7 @@ namespace SistemaEstoque
             txtSenha.Clear();
             idUsuarioSelecionado = 0;
         }
+
+        
     }
 }

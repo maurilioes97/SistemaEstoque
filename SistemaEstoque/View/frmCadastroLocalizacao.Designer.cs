@@ -56,18 +56,18 @@
             groupBox1.Controls.Add(btnSalvarPrateleira);
             groupBox1.Controls.Add(txtNomePrateleira);
             groupBox1.Controls.Add(lvlNomePrateleira);
-            groupBox1.Location = new Point(12, 82);
+            groupBox1.Location = new Point(94, 12);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(495, 356);
+            groupBox1.Size = new Size(384, 729);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Prateleiras";
             // 
             // btnExcluirPrateleira
             // 
-            btnExcluirPrateleira.Location = new Point(387, 26);
+            btnExcluirPrateleira.Location = new Point(300, 33);
             btnExcluirPrateleira.Name = "btnExcluirPrateleira";
-            btnExcluirPrateleira.Size = new Size(69, 29);
+            btnExcluirPrateleira.Size = new Size(66, 29);
             btnExcluirPrateleira.TabIndex = 5;
             btnExcluirPrateleira.Text = "Excluir";
             btnExcluirPrateleira.UseVisualStyleBackColor = true;
@@ -75,7 +75,7 @@
             // 
             // btnEditarPrateleira
             // 
-            btnEditarPrateleira.Location = new Point(315, 26);
+            btnEditarPrateleira.Location = new Point(228, 33);
             btnEditarPrateleira.Name = "btnEditarPrateleira";
             btnEditarPrateleira.Size = new Size(66, 29);
             btnEditarPrateleira.TabIndex = 4;
@@ -86,19 +86,19 @@
             // dgvPrateleiras
             // 
             dgvPrateleiras.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPrateleiras.Location = new Point(6, 61);
+            dgvPrateleiras.Location = new Point(16, 67);
             dgvPrateleiras.Name = "dgvPrateleiras";
             dgvPrateleiras.ReadOnly = true;
             dgvPrateleiras.RowHeadersWidth = 51;
-            dgvPrateleiras.Size = new Size(454, 289);
+            dgvPrateleiras.Size = new Size(350, 656);
             dgvPrateleiras.TabIndex = 3;
             dgvPrateleiras.CellClick += dgvPrateleiras_CellClick;
             // 
             // btnSalvarPrateleira
             // 
-            btnSalvarPrateleira.Location = new Point(235, 26);
+            btnSalvarPrateleira.Location = new Point(156, 33);
             btnSalvarPrateleira.Name = "btnSalvarPrateleira";
-            btnSalvarPrateleira.Size = new Size(74, 29);
+            btnSalvarPrateleira.Size = new Size(66, 29);
             btnSalvarPrateleira.TabIndex = 2;
             btnSalvarPrateleira.Text = "Salvar";
             btnSalvarPrateleira.UseVisualStyleBackColor = true;
@@ -106,15 +106,15 @@
             // 
             // txtNomePrateleira
             // 
-            txtNomePrateleira.Location = new Point(87, 27);
+            txtNomePrateleira.Location = new Point(64, 34);
             txtNomePrateleira.Name = "txtNomePrateleira";
-            txtNomePrateleira.Size = new Size(142, 27);
+            txtNomePrateleira.Size = new Size(86, 27);
             txtNomePrateleira.TabIndex = 1;
             // 
             // lvlNomePrateleira
             // 
             lvlNomePrateleira.AutoSize = true;
-            lvlNomePrateleira.Location = new Point(39, 30);
+            lvlNomePrateleira.Location = new Point(16, 41);
             lvlNomePrateleira.Name = "lvlNomePrateleira";
             lvlNomePrateleira.Size = new Size(42, 20);
             lvlNomePrateleira.TabIndex = 0;
@@ -128,34 +128,34 @@
             groupBox2.Controls.Add(btnEditarBin);
             groupBox2.Controls.Add(btnSalvarBin);
             groupBox2.Controls.Add(dgvBins);
-            groupBox2.Location = new Point(554, 82);
+            groupBox2.Location = new Point(513, 12);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(485, 356);
+            groupBox2.Size = new Size(388, 729);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "Bins";
             // 
             // txtCodigoBin
             // 
-            txtCodigoBin.Location = new Point(84, 26);
+            txtCodigoBin.Location = new Point(63, 36);
             txtCodigoBin.Name = "txtCodigoBin";
-            txtCodigoBin.Size = new Size(142, 27);
+            txtCodigoBin.Size = new Size(89, 27);
             txtCodigoBin.TabIndex = 6;
             // 
             // lblCodigoBin
             // 
             lblCodigoBin.AutoSize = true;
-            lblCodigoBin.Location = new Point(28, 30);
+            lblCodigoBin.Location = new Point(18, 40);
             lblCodigoBin.Name = "lblCodigoBin";
-            lblCodigoBin.Size = new Size(58, 20);
+            lblCodigoBin.Size = new Size(39, 20);
             lblCodigoBin.TabIndex = 6;
-            lblCodigoBin.Text = "Código";
+            lblCodigoBin.Text = "Cod.";
             // 
             // btnExcluirBin
             // 
-            btnExcluirBin.Location = new Point(382, 26);
+            btnExcluirBin.Location = new Point(302, 35);
             btnExcluirBin.Name = "btnExcluirBin";
-            btnExcluirBin.Size = new Size(69, 29);
+            btnExcluirBin.Size = new Size(66, 29);
             btnExcluirBin.TabIndex = 8;
             btnExcluirBin.Text = "Excluir";
             btnExcluirBin.UseVisualStyleBackColor = true;
@@ -163,9 +163,9 @@
             // 
             // btnEditarBin
             // 
-            btnEditarBin.Location = new Point(307, 26);
+            btnEditarBin.Location = new Point(230, 35);
             btnEditarBin.Name = "btnEditarBin";
-            btnEditarBin.Size = new Size(69, 29);
+            btnEditarBin.Size = new Size(66, 29);
             btnEditarBin.TabIndex = 7;
             btnEditarBin.Text = "Editar";
             btnEditarBin.UseVisualStyleBackColor = true;
@@ -173,9 +173,9 @@
             // 
             // btnSalvarBin
             // 
-            btnSalvarBin.Location = new Point(232, 26);
+            btnSalvarBin.Location = new Point(158, 35);
             btnSalvarBin.Name = "btnSalvarBin";
-            btnSalvarBin.Size = new Size(69, 29);
+            btnSalvarBin.Size = new Size(66, 29);
             btnSalvarBin.TabIndex = 6;
             btnSalvarBin.Text = "Salvar";
             btnSalvarBin.UseVisualStyleBackColor = true;
@@ -184,11 +184,11 @@
             // dgvBins
             // 
             dgvBins.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvBins.Location = new Point(6, 61);
+            dgvBins.Location = new Point(18, 67);
             dgvBins.Name = "dgvBins";
             dgvBins.ReadOnly = true;
             dgvBins.RowHeadersWidth = 51;
-            dgvBins.Size = new Size(449, 289);
+            dgvBins.Size = new Size(350, 656);
             dgvBins.TabIndex = 6;
             dgvBins.CellClick += dgvBins_CellClick;
             // 
@@ -196,12 +196,13 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1079, 450);
+            ClientSize = new Size(982, 753);
             Controls.Add(groupBox2);
             Controls.Add(groupBox1);
             Name = "frmCadastroLocalizacao";
-            Text = "frmCadastroLocalizacao";
-            Shown += frmCadastroLocalizacao_Shown;
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Cadastrar Prateleiras e Bins";
+            Load += frmCadastroLocalizacao_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvPrateleiras).EndInit();

@@ -28,7 +28,7 @@ namespace SistemaEstoque
         }
 
         // LIGAR NO DESIGNER: Evento 'Shown'
-        private void frmCadastroPeca_Shown(object sender, EventArgs e)
+        private void frmCadastroPeca_Load(object sender, EventArgs e)
         {
             CarregarPecasGrid();
             CarregarComboBoxes(null); // Carrega ComboBoxes
@@ -263,5 +263,7 @@ namespace SistemaEstoque
             // Recarrega os Bins para mostrar *todos* disponíveis
             CarregarComboBoxes(null);
         }
+
+        
     }
 }

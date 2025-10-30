@@ -37,6 +37,7 @@
             btnRegistrarEntrada = new Button();
             btnRegistrarSaida = new Button();
             dgvHistorico = new DataGridView();
+            label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)numQuantidade).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvHistorico).BeginInit();
             SuspendLayout();
@@ -44,7 +45,7 @@
             // cbPeca
             // 
             cbPeca.FormattingEnabled = true;
-            cbPeca.Location = new Point(145, 9);
+            cbPeca.Location = new Point(57, 9);
             cbPeca.Name = "cbPeca";
             cbPeca.Size = new Size(367, 28);
             cbPeca.TabIndex = 0;
@@ -52,7 +53,7 @@
             // lblPeca
             // 
             lblPeca.AutoSize = true;
-            lblPeca.Location = new Point(98, 9);
+            lblPeca.Location = new Point(12, 12);
             lblPeca.Name = "lblPeca";
             lblPeca.Size = new Size(39, 20);
             lblPeca.TabIndex = 1;
@@ -60,16 +61,18 @@
             // 
             // numQuantidade
             // 
-            numQuantidade.Location = new Point(145, 52);
+            numQuantidade.Location = new Point(57, 50);
+            numQuantidade.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
+            numQuantidade.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             numQuantidade.Name = "numQuantidade";
-            numQuantidade.Size = new Size(76, 27);
+            numQuantidade.Size = new Size(146, 27);
             numQuantidade.TabIndex = 2;
             numQuantidade.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // lblQuantidade
             // 
             lblQuantidade.AutoSize = true;
-            lblQuantidade.Location = new Point(100, 54);
+            lblQuantidade.Location = new Point(14, 52);
             lblQuantidade.Name = "lblQuantidade";
             lblQuantidade.Size = new Size(37, 20);
             lblQuantidade.TabIndex = 3;
@@ -78,15 +81,15 @@
             // lblObs
             // 
             lblObs.AutoSize = true;
-            lblObs.Location = new Point(50, 95);
+            lblObs.Location = new Point(13, 86);
             lblObs.Name = "lblObs";
-            lblObs.Size = new Size(87, 20);
+            lblObs.Size = new Size(38, 20);
             lblObs.TabIndex = 4;
-            lblObs.Text = "Observação";
+            lblObs.Text = "Obs.";
             // 
             // txtObservacao
             // 
-            txtObservacao.Location = new Point(145, 92);
+            txtObservacao.Location = new Point(57, 83);
             txtObservacao.Multiline = true;
             txtObservacao.Name = "txtObservacao";
             txtObservacao.Size = new Size(367, 64);
@@ -95,9 +98,9 @@
             // btnRegistrarEntrada
             // 
             btnRegistrarEntrada.BackColor = Color.FromArgb(192, 255, 192);
-            btnRegistrarEntrada.Location = new Point(145, 174);
+            btnRegistrarEntrada.Location = new Point(14, 157);
             btnRegistrarEntrada.Name = "btnRegistrarEntrada";
-            btnRegistrarEntrada.Size = new Size(150, 53);
+            btnRegistrarEntrada.Size = new Size(175, 31);
             btnRegistrarEntrada.TabIndex = 6;
             btnRegistrarEntrada.Text = "Entrada";
             btnRegistrarEntrada.UseVisualStyleBackColor = false;
@@ -107,11 +110,11 @@
             // 
             btnRegistrarSaida.BackColor = Color.FromArgb(255, 192, 192);
             btnRegistrarSaida.ForeColor = Color.Black;
-            btnRegistrarSaida.Location = new Point(362, 174);
+            btnRegistrarSaida.Location = new Point(249, 157);
             btnRegistrarSaida.Name = "btnRegistrarSaida";
-            btnRegistrarSaida.Size = new Size(150, 53);
+            btnRegistrarSaida.Size = new Size(175, 31);
             btnRegistrarSaida.TabIndex = 7;
-            btnRegistrarSaida.Text = "Saída";
+            btnRegistrarSaida.Text = "Retirada";
             btnRegistrarSaida.UseVisualStyleBackColor = false;
             btnRegistrarSaida.Click += btnRegistrarSaida_Click;
             // 
@@ -120,17 +123,27 @@
             dgvHistorico.AllowUserToAddRows = false;
             dgvHistorico.AllowUserToDeleteRows = false;
             dgvHistorico.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvHistorico.Location = new Point(547, 13);
+            dgvHistorico.Location = new Point(14, 246);
             dgvHistorico.Name = "dgvHistorico";
             dgvHistorico.RowHeadersWidth = 51;
-            dgvHistorico.Size = new Size(623, 315);
+            dgvHistorico.Size = new Size(956, 495);
             dgvHistorico.TabIndex = 8;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(16, 221);
+            label1.Name = "label1";
+            label1.Size = new Size(202, 20);
+            label1.TabIndex = 9;
+            label1.Text = "Histórico de movimentações:";
             // 
             // frmMovimentacao
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1194, 373);
+            ClientSize = new Size(982, 753);
+            Controls.Add(label1);
             Controls.Add(dgvHistorico);
             Controls.Add(btnRegistrarSaida);
             Controls.Add(btnRegistrarEntrada);
@@ -141,8 +154,9 @@
             Controls.Add(lblPeca);
             Controls.Add(cbPeca);
             Name = "frmMovimentacao";
-            Text = "frmMovimentacao";
-            Shown += frmMovimentacao_Shown;
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Movimentação de Peças";
+            Load += frmMovimentacao_Load;
             ((System.ComponentModel.ISupportInitialize)numQuantidade).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvHistorico).EndInit();
             ResumeLayout(false);
@@ -160,5 +174,6 @@
         private Button btnRegistrarEntrada;
         private Button btnRegistrarSaida;
         private DataGridView dgvHistorico;
+        private Label label1;
     }
 }

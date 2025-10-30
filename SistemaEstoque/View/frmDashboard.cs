@@ -20,7 +20,7 @@ namespace SistemaEstoque
         // --- EVENTOS (Ligar no Designer) ---
 
         // LIGAR NO DESIGNER: Evento 'Shown' do formulário
-        private void frmDashboard_Shown(object sender, EventArgs e)
+        private void frmDashboard_Load(object sender, EventArgs e)
         {
             CarregarDashboard();
         }
@@ -86,5 +86,7 @@ namespace SistemaEstoque
                 this.Cursor = Cursors.Default; // Volta ao normal
             }
         }
+
+        
     }
 }

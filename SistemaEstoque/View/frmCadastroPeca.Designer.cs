@@ -48,9 +48,9 @@
             // 
             // btnSalvar
             // 
-            btnSalvar.Location = new Point(801, 84);
+            btnSalvar.Location = new Point(814, 84);
             btnSalvar.Name = "btnSalvar";
-            btnSalvar.Size = new Size(116, 41);
+            btnSalvar.Size = new Size(75, 28);
             btnSalvar.TabIndex = 0;
             btnSalvar.Text = "Salvar";
             btnSalvar.UseVisualStyleBackColor = true;
@@ -59,7 +59,7 @@
             // lblNome
             // 
             lblNome.AutoSize = true;
-            lblNome.Location = new Point(39, 16);
+            lblNome.Location = new Point(24, 9);
             lblNome.Name = "lblNome";
             lblNome.Size = new Size(50, 20);
             lblNome.TabIndex = 1;
@@ -67,15 +67,15 @@
             // 
             // txtNome
             // 
-            txtNome.Location = new Point(95, 13);
+            txtNome.Location = new Point(74, 6);
             txtNome.Name = "txtNome";
-            txtNome.Size = new Size(384, 27);
+            txtNome.Size = new Size(398, 27);
             txtNome.TabIndex = 2;
             // 
             // lblDescricao
             // 
             lblDescricao.AutoSize = true;
-            lblDescricao.Location = new Point(24, 52);
+            lblDescricao.Location = new Point(2, 49);
             lblDescricao.Name = "lblDescricao";
             lblDescricao.Size = new Size(74, 20);
             lblDescricao.TabIndex = 3;
@@ -83,16 +83,16 @@
             // 
             // txtDescricao
             // 
-            txtDescricao.Location = new Point(95, 49);
+            txtDescricao.Location = new Point(74, 39);
             txtDescricao.Multiline = true;
             txtDescricao.Name = "txtDescricao";
-            txtDescricao.Size = new Size(384, 65);
+            txtDescricao.Size = new Size(398, 65);
             txtDescricao.TabIndex = 4;
             // 
             // lblNumMinimo
             // 
             lblNumMinimo.AutoSize = true;
-            lblNumMinimo.Location = new Point(485, 94);
+            lblNumMinimo.Location = new Point(490, 88);
             lblNumMinimo.Name = "lblNumMinimo";
             lblNumMinimo.Size = new Size(86, 20);
             lblNumMinimo.TabIndex = 5;
@@ -100,7 +100,7 @@
             // 
             // numEstoqueMinimo
             // 
-            numEstoqueMinimo.Location = new Point(577, 92);
+            numEstoqueMinimo.Location = new Point(582, 84);
             numEstoqueMinimo.Name = "numEstoqueMinimo";
             numEstoqueMinimo.Size = new Size(96, 27);
             numEstoqueMinimo.TabIndex = 6;
@@ -109,7 +109,7 @@
             // lblFabricante
             // 
             lblFabricante.AutoSize = true;
-            lblFabricante.Location = new Point(494, 20);
+            lblFabricante.Location = new Point(499, 15);
             lblFabricante.Name = "lblFabricante";
             lblFabricante.Size = new Size(77, 20);
             lblFabricante.TabIndex = 7;
@@ -118,15 +118,15 @@
             // cbFabricante
             // 
             cbFabricante.FormattingEnabled = true;
-            cbFabricante.Location = new Point(577, 16);
+            cbFabricante.Location = new Point(582, 12);
             cbFabricante.Name = "cbFabricante";
-            cbFabricante.Size = new Size(501, 28);
+            cbFabricante.Size = new Size(198, 28);
             cbFabricante.TabIndex = 8;
             // 
             // lblBin
             // 
             lblBin.AutoSize = true;
-            lblBin.Location = new Point(541, 61);
+            lblBin.Location = new Point(546, 53);
             lblBin.Name = "lblBin";
             lblBin.Size = new Size(30, 20);
             lblBin.TabIndex = 9;
@@ -135,27 +135,27 @@
             // cbBin
             // 
             cbBin.FormattingEnabled = true;
-            cbBin.Location = new Point(577, 53);
+            cbBin.Location = new Point(582, 50);
             cbBin.Name = "cbBin";
-            cbBin.Size = new Size(501, 28);
+            cbBin.Size = new Size(96, 28);
             cbBin.TabIndex = 10;
             // 
             // dgvPecas
             // 
             dgvPecas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPecas.Location = new Point(24, 125);
+            dgvPecas.Location = new Point(12, 125);
             dgvPecas.Name = "dgvPecas";
             dgvPecas.ReadOnly = true;
             dgvPecas.RowHeadersWidth = 51;
-            dgvPecas.Size = new Size(1275, 506);
+            dgvPecas.Size = new Size(958, 616);
             dgvPecas.TabIndex = 11;
             dgvPecas.CellClick += dgvPecas_CellClick;
             // 
             // btnNovo
             // 
-            btnNovo.Location = new Point(679, 84);
+            btnNovo.Location = new Point(733, 84);
             btnNovo.Name = "btnNovo";
-            btnNovo.Size = new Size(116, 41);
+            btnNovo.Size = new Size(75, 28);
             btnNovo.TabIndex = 12;
             btnNovo.Text = "Novo";
             btnNovo.UseVisualStyleBackColor = true;
@@ -163,9 +163,9 @@
             // 
             // btnExcluir
             // 
-            btnExcluir.Location = new Point(923, 84);
+            btnExcluir.Location = new Point(895, 84);
             btnExcluir.Name = "btnExcluir";
-            btnExcluir.Size = new Size(116, 41);
+            btnExcluir.Size = new Size(75, 28);
             btnExcluir.TabIndex = 13;
             btnExcluir.Text = "Excluir";
             btnExcluir.UseVisualStyleBackColor = true;
@@ -175,7 +175,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1311, 643);
+            ClientSize = new Size(982, 753);
             Controls.Add(btnExcluir);
             Controls.Add(btnNovo);
             Controls.Add(dgvPecas);
@@ -191,8 +191,9 @@
             Controls.Add(lblNome);
             Controls.Add(btnSalvar);
             Name = "frmCadastroPeca";
-            Text = "frmCadastroPeca";
-            Shown += frmCadastroPeca_Shown;
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Cadastrar Peças";
+            Load += frmCadastroPeca_Load;
             ((System.ComponentModel.ISupportInitialize)numEstoqueMinimo).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvPecas).EndInit();
             ResumeLayout(false);

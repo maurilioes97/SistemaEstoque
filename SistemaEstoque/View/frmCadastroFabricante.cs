@@ -32,7 +32,7 @@ namespace SistemaEstoque
         }
 
         // O evento Shown (ou Load, se você preferir)
-        private void frmCadastroFabricante_Shown(object sender, EventArgs e)
+        private void frmCadastroFabricante_Load(object sender, EventArgs e)
         {
             CarregarFabricantes();
         }
@@ -130,5 +130,7 @@ namespace SistemaEstoque
                 }
             }
         }
+
+        
     }
 }

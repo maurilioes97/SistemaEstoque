@@ -18,7 +18,7 @@ namespace SistemaEstoque
         }
 
         // LIGAR NO DESIGNER: Evento 'Shown'
-        private void frmMovimentacao_Shown(object sender, EventArgs e)
+        private void frmMovimentacao_Load(object sender, EventArgs e)
         {
             CarregarComboBoxPecas();
             // Chama o ÚNICO método de carregar histórico
@@ -36,7 +36,8 @@ namespace SistemaEstoque
                     var pecaController = new PecaController(context);
                     var pecas = pecaController.ListarPecas();
 
-                    var displayPecas = pecas.Select(p => new {
+                    var displayPecas = pecas.Select(p => new
+                    {
                         IdPeca = p.IdPeca,
                         NomeFormatado = $"{p.Nome} (Qtde: {p.Quantidade}) - [{p.IdBinNavigation?.Codigo}]"
                     }).ToList();
@@ -136,5 +137,7 @@ namespace SistemaEstoque
                 MessageBox.Show("Erro ao registrar: " + ex.Message, "Erro");
             }
         }
+
+        
     }
 }

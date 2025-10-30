@@ -25,7 +25,7 @@ namespace SistemaEstoque
             _context.Dispose();
         }
 
-        private void frmCadastroLocalizacao_Shown(object sender, EventArgs e)
+        private void frmCadastroLocalizacao_Load(object sender, EventArgs e)
         {
             CarregarPrateleiras();
         }
@@ -267,5 +267,7 @@ namespace SistemaEstoque
             txtCodigoBin.Clear();
             idBinSelecionado = 0;
         }
+
+        
     }
 }
