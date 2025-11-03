@@ -17,15 +17,11 @@ namespace SistemaEstoque
             InitializeComponent();
         }
 
-        // LIGAR NO DESIGNER: Evento 'Shown'
         private void frmMovimentacao_Load(object sender, EventArgs e)
         {
             CarregarComboBoxPecas();
-            // Chama o ÚNICO método de carregar histórico
             CarregarHistorico();
         }
-
-        // --- MÉTODOS DE CARREGAMENTO ---
 
         private void CarregarComboBoxPecas()
         {
@@ -55,7 +51,6 @@ namespace SistemaEstoque
             }
         }
 
-        // MÉTODO RENOMEADO: Carrega o grid com TUDO
         private void CarregarHistorico()
         {
             try
@@ -82,14 +77,6 @@ namespace SistemaEstoque
             }
         }
 
-        // MÉTODO REMOVIDO: CarregarHistoricoFiltrado() foi apagado.
-
-        // EVENTO REMOVIDO: O 'SelectionChangeCommitted' do ComboBox foi apagado.
-        // (Vá no [Design] -> cbPeca -> Eventos (raio) e APAGUE o texto
-        //  ao lado de 'SelectionChangeCommitted' para desvinculá-lo)
-
-        // --- BOTÕES DE AÇÃO ---
-
         private async void btnRegistrarEntrada_Click(object sender, EventArgs e)
         {
             await RegistrarMovimentacao("ENTRADA");
@@ -100,7 +87,7 @@ namespace SistemaEstoque
             await RegistrarMovimentacao("RETIRADA");
         }
 
-        // --- LÓGICA PRINCIPAL ---
+        //LÓGICA PRINCIPAL
 
         private async Task RegistrarMovimentacao(string tipo)
         {
@@ -129,7 +116,7 @@ namespace SistemaEstoque
                 // ATUALIZA AS LISTAS
                 CarregarComboBoxPecas();
 
-                // MUDANÇA AQUI: Recarrega o histórico COMPLETO
+                // Recarrega o histórico COMPLETO
                 CarregarHistorico();
             }
             catch (Exception ex)

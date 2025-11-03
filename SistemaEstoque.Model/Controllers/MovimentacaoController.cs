@@ -9,7 +9,7 @@ namespace SistemaEstoque.Model.Controllers
 {
     public class MovimentacaoController
     {
-        // Este é o único método de que precisamos
+
         public List<MovimentacaoEstoque> ListarHistorico()
         {
             using (var context = new EstoquePecasContext())
@@ -23,6 +23,6 @@ namespace SistemaEstoque.Model.Controllers
             }
         }
 
-        // O método ListarHistoricoPorPeca(int idPeca) foi REMOVIDO.
+        
     }
 }

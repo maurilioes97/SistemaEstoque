@@ -93,11 +93,9 @@ namespace SistemaEstoque.Model.Controllers
                 throw new System.Exception("Peça não encontrada.");
             }
 
-            // LÓGICA DO INTERLOCK (EDIÇÃO):
-            // O usuário está tentando MUDAR o Bin?
+            // LÓGICA DE EDIÇÃO
             if (peca.IdBin != idBin)
             {
-                // Sim, ele está mudando. Precisamos verificar se o NOVO Bin está livre.
                 if (await _context.Pecas.AnyAsync(p => p.IdBin == idBin))
                 {
                     throw new System.Exception("Erro de Interlock: O novo Bin selecionado já está em uso.");
@@ -113,7 +111,7 @@ namespace SistemaEstoque.Model.Controllers
             await _context.SaveChangesAsync();
         }
 
-        // --- MÉTODO DE EXCLUSÃO (DELETE) ---
+        // MÉTODO DE EXCLUSÃO (DELETE)
 
         public async Task ExcluirPeca(int idPeca)
         {

@@ -12,7 +12,7 @@ namespace SistemaEstoque
     {
         private readonly EstoquePecasContext _context;
         private readonly PecaController _controller;
-        private int idPecaSelecionada = 0; // Guarda o ID da peça clicada
+        private int idPecaSelecionada = 0;
 
         public frmCadastroPeca()
         {
@@ -21,13 +21,13 @@ namespace SistemaEstoque
             _controller = new PecaController(_context);
         }
 
-        // LIGAR NO DESIGNER: Evento 'FormClosed'
+
         private void frmCadastroPeca_FormClosed(object sender, FormClosedEventArgs e)
         {
             _context.Dispose();
         }
 
-        // LIGAR NO DESIGNER: Evento 'Shown'
+        // LIGAR NO DESIGNER: Evento 'Load'
         private void frmCadastroPeca_Load(object sender, EventArgs e)
         {
             CarregarPecasGrid();

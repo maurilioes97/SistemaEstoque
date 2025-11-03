@@ -8,18 +8,13 @@ namespace SistemaEstoque.Model.Controllers
 {
     public class FabricanteController
     {
-        // 1. O Controller agora TEM um campo para o contexto
         private readonly EstoquePecasContext _context;
 
-        // 2. Ele RECEBE o contexto pelo construtor (Injeção)
         public FabricanteController(EstoquePecasContext context)
         {
             _context = context;
         }
 
-        // 3. O método GetContext() FOI REMOVIDO.
-
-        // 4. Os métodos agora usam o _context (sem 'using')
         public List<Fabricante> ListarTodos()
         {
             return _context.Fabricantes.OrderBy(f => f.Nome).ToList();

@@ -19,13 +19,13 @@ namespace SistemaEstoque
 
         // --- EVENTOS (Ligar no Designer) ---
 
-        // LIGAR NO DESIGNER: Evento 'Shown' do formulário
+       
         private void frmDashboard_Load(object sender, EventArgs e)
         {
             CarregarDashboard();
         }
 
-        // LIGAR NO DESIGNER: Evento 'Click' do 'btnAtualizar'
+        
         private void btnAtualizar_Click(object sender, EventArgs e)
         {
             CarregarDashboard();
@@ -39,18 +39,18 @@ namespace SistemaEstoque
 
             try
             {
-                // --- 1. Carregar Cards ---
+                //Carregar Cards
                 int totalItens = _controller.GetTotalItensEmEstoque();
                 lblTotalItens.Text = totalItens.ToString();
 
-                // --- 2. Carregar Alertas ---
+                //Carregar Alertas ---
                 var alertas = _controller.GetAlertasEstoqueBaixo();
                 lblAlertasEstoque.Text = alertas.Count.ToString(); // Mostra o NÚMERO de alertas
 
                 // Preenche o grid de alertas
                 dgvAlertas.DataSource = null;
                 dgvAlertas.DataSource = alertas;
-                // Renomeia colunas (opcional, mas recomendado)
+                // Renomeia colunas
                 if (dgvAlertas.Columns.Contains("NomePeca"))
                     dgvAlertas.Columns["NomePeca"].HeaderText = "Peça";
                 if (dgvAlertas.Columns.Contains("Localizacao"))
@@ -61,7 +61,7 @@ namespace SistemaEstoque
                     dgvAlertas.Columns["EstoqueMinimo"].HeaderText = "Qtde. Mínima";
 
 
-                // --- 3. Carregar Histórico Recente ---
+                // Carregar Histórico Recente ---
                 var historico = _controller.GetHistoricoRecente();
 
                 // Formata o histórico para o grid

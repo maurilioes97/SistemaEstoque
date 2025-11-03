@@ -26,7 +26,7 @@ namespace SistemaEstoque
             _context.Dispose();
         }
 
-        // LIGAR NO DESIGNER: Evento 'Shown'
+        // LIGAR NO DESIGNER: Evento 'Load'
         private void frmCadastroUsuario_Load(object sender, EventArgs e)
         {
             CarregarUsuarios();
@@ -66,6 +66,18 @@ namespace SistemaEstoque
                 {
                     var linha = dgvUsuarios.Rows[e.RowIndex];
                     idUsuarioSelecionado = (int)linha.Cells["ID"].Value;
+
+                    if (idUsuarioSelecionado == 1)
+                    {
+                        MessageBox.Show("O administrador principal (ID 1) não pode ser modificado por esta tela.",
+                                        "Ação Bloqueada",
+                                        MessageBoxButtons.OK,
+                                        MessageBoxIcon.Warning);
+
+                        // Limpa os campos para que o admin não seja editado
+                        LimparCampos();
+                        return;
+                    }
 
                     // Busca o usuário completo no contexto
                     var usuario = _context.Usuarios.Find(idUsuarioSelecionado);

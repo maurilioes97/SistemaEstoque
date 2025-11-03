@@ -129,8 +129,6 @@ namespace SistemaEstoque
             }
         }
 
-        // --- BOTÕES DE SALVAR (CREATE) ---
-
         private async void btnSalvarPrateleira_Click(object sender, EventArgs e)
         {
             try
@@ -161,9 +159,6 @@ namespace SistemaEstoque
             }
         }
 
-        // --- NOVOS BOTÕES (UPDATE) ---
-
-        // LIGAR NO DESIGNER: Evento 'Click' do btnEditarPrateleira
         private async void btnEditarPrateleira_Click(object sender, EventArgs e)
         {
             try
@@ -179,7 +174,6 @@ namespace SistemaEstoque
             }
         }
 
-        // LIGAR NO DESIGNER: Evento 'Click' do btnEditarBin
         private async void btnEditarBin_Click(object sender, EventArgs e)
         {
             try
@@ -195,9 +189,6 @@ namespace SistemaEstoque
             }
         }
 
-        // --- NOVOS BOTÕES (DELETE) ---
-
-        // LIGAR NO DESIGNER: Evento 'Click' do btnExcluirPrateleira
         private async void btnExcluirPrateleira_Click(object sender, EventArgs e)
         {
             if (idPrateleiraSelecionada == 0)
@@ -224,7 +215,6 @@ namespace SistemaEstoque
             }
         }
 
-        // LIGAR NO DESIGNER: Evento 'Click' do btnExcluirBin
         private async void btnExcluirBin_Click(object sender, EventArgs e)
         {
             if (idBinSelecionado == 0)
@@ -250,8 +240,6 @@ namespace SistemaEstoque
                 }
             }
         }
-
-        // --- MÉTODOS HELPER (LIMPEZA) ---
 
         private void LimparCamposPrateleira()
         {

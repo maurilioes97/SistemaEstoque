@@ -20,29 +20,31 @@ namespace SistemaEstoque
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            // 1. Pegar os dados da tela
+            //Pegar os dados da tela
             string login = txtLogin.Text;
             string senha = txtSenha.Text;
 
-            // 2. Conectar ao banco de dados
+            //Conectar ao banco de dados
             // O 'using' garante que a conexão será fechada automaticamente
             using (var context = new EstoquePecasContext())
             {
-                // 3. Procurar o usuário no banco
-                // Lembre-se que, no banco, a senha está em texto plano (como pedimos)
+                //Procurar o usuário no banco
                 var usuario = context.Usuarios.FirstOrDefault(u => u.Login == login && u.Senha == senha);
 
-                // 4. Verificar se o usuário foi encontrado
+                //Verificar se o usuário foi encontrado
                 if (usuario != null)
                 {
-                    // Deu certo!
-                    MessageBox.Show($"Bem-vindo, {usuario.Nome}!");
+                    //VERIFICAR SE É ADMIN (ID == 1)
+                    bool eAdmin = (usuario.IdUsuario == 1); // Assumindo que seu 'usuario' tem a prop 'Id'
 
-                    // Abrir a tela principal
+                    
+                    // Nós passamos o ID, o Nome e o status de Admin
+                    SessaoUsuario.IniciarSessao(usuario.IdUsuario, usuario.Nome, eAdmin);
+                    MessageBox.Show($"Bem-vindo, {usuario.Nome}!");
                     frmPrincipal telaPrincipal = new frmPrincipal();
                     telaPrincipal.Show();
 
-                    // Esconder esta tela de login
+                    // Esconder tela de login
                     this.Hide();
                 }
                 else

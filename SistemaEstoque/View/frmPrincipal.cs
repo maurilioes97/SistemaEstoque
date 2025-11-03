@@ -7,6 +7,7 @@ namespace SistemaEstoque
             InitializeComponent();
         }
 
+
         private void frmPrincipal_FormClosed(object sender, FormClosedEventArgs e)
         {
             // Força a aplicação a fechar completamente
@@ -15,44 +16,53 @@ namespace SistemaEstoque
 
         private void fabricantesToolStripMenuItem_Click(object sender, EventArgs e)
         {
+
             // Cria uma nova instância da tela de cadastro
             frmCadastroFabricante telaCadastro = new frmCadastroFabricante();
 
             // Mostra a tela
-            telaCadastro.Show();
-
-            // (Opcional, se você quiser que ela fique "dentro" da janela principal)
-            // telaCadastro.MdiParent = this; // -> Isso exige mudar uma propriedade do frmPrincipal
+            telaCadastro.ShowDialog();
         }
 
         private void prateleirasEBinsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmCadastroLocalizacao tela = new frmCadastroLocalizacao();
-            tela.Show();
+            tela.ShowDialog();
         }
 
         private void peçasToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmCadastroPeca tela = new frmCadastroPeca();
-            tela.Show();
+            tela.ShowDialog();
         }
 
         private void registrarEntradaSaídaToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmMovimentacao tela = new frmMovimentacao();
-            tela.Show();
+            tela.ShowDialog();
         }
 
         private void usuáriosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmCadastroUsuario tela = new frmCadastroUsuario();
-            tela.Show();
+            tela.ShowDialog();
         }
 
         private void daToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmDashboard tela = new frmDashboard();
-            tela.Show();
+            tela.ShowDialog();
+        }
+
+        private void sairToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void frmPrincipal_Load(object sender, EventArgs e)
+        {
+            // esconde ou mostra o botão cadastrar usuario
+            usuáriosToolStripMenuItem.Visible = SessaoUsuario.IsAdmin;
         }
     }
 }

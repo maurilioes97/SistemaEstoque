@@ -20,7 +20,7 @@ namespace SistemaEstoque.Model.Controllers
         // --- MÉTODOS DE BUSCA (READ) ---
         public List<Usuario> ListarUsuarios()
         {
-            // Ordena por nome e retorna a lista
+            // Ordena por nome e retorna a lista de usuarios
             return _context.Usuarios.OrderBy(u => u.Nome).ToList();
         }
 
@@ -45,14 +45,14 @@ namespace SistemaEstoque.Model.Controllers
             {
                 Nome = nome,
                 Login = login,
-                Senha = senha // Senha em texto plano (como definido para o projeto)
+                Senha = senha
             };
 
             _context.Usuarios.Add(novoUsuario);
             await _context.SaveChangesAsync();
         }
 
-        // --- MÉTODO DE ATUALIZAÇÃO (UPDATE) ---
+        // MÉTODO DE ATUALIZAÇÃO (UPDATE)
         public async Task AtualizarUsuario(int idUsuario, string nome, string login, string senha)
         {
             if (idUsuario == 0)
@@ -61,8 +61,6 @@ namespace SistemaEstoque.Model.Controllers
                 throw new System.Exception("O Nome é obrigatório.");
             if (string.IsNullOrWhiteSpace(login))
                 throw new System.Exception("O Login é obrigatório.");
-            // (Nota: Permitimos senha em branco na atualização, 
-            //  caso o usuário não queira mudá-la)
 
             var usuario = await _context.Usuarios.FindAsync(idUsuario);
             if (usuario == null)
@@ -70,7 +68,6 @@ namespace SistemaEstoque.Model.Controllers
                 throw new System.Exception("Usuário não encontrado.");
             }
 
-            // Regra de Negócio: Login deve ser único (e não ser dele mesmo)
             if (await _context.Usuarios.AnyAsync(u => u.Login == login && u.IdUsuario != idUsuario))
             {
                 throw new System.Exception("Este Login já está em uso por outro usuário.");
@@ -89,7 +86,7 @@ namespace SistemaEstoque.Model.Controllers
             await _context.SaveChangesAsync();
         }
 
-        // --- MÉTODO DE EXCLUSÃO (DELETE) ---
+        // MÉTODO DE EXCLUSÃO (DELETE)
         public async Task ExcluirUsuario(int idUsuario)
         {
             if (idUsuario == 0)

@@ -9,14 +9,12 @@ namespace SistemaEstoque.Model.Controllers
 {
     public class DashboardController
     {
-        // Este controller não usa injeção de dependência (o form-level context)
-        // porque um Dashboard DEVE SEMPRE buscar dados 100% novos do banco.
         private EstoquePecasContext GetContext()
         {
             return new EstoquePecasContext();
         }
 
-        // --- Card 1: Total de Peças no Estoque ---
+        // Total de Peças no Estoque
         public int GetTotalItensEmEstoque()
         {
             using (var context = GetContext())
@@ -26,7 +24,7 @@ namespace SistemaEstoque.Model.Controllers
             }
         }
 
-        // --- Card 2 e Grid 1: Alertas de Estoque Baixo ---
+        // Alertas de Estoque Baixo
         public List<AlertaEstoque> GetAlertasEstoqueBaixo()
         {
             using (var context = GetContext())
@@ -47,7 +45,7 @@ namespace SistemaEstoque.Model.Controllers
             }
         }
 
-        // --- Grid 2: Últimas Movimentações ---
+        // Últimas Movimentações
         public List<MovimentacaoEstoque> GetHistoricoRecente()
         {
             using (var context = GetContext())
