@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using SistemaEstoque.Model;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
+using System.Threading.Tasks; // <-- Verifique se este using está presente
 
 namespace SistemaEstoque.Model.Controllers
 {
@@ -27,6 +27,60 @@ namespace SistemaEstoque.Model.Controllers
                 .OrderBy(p => p.Nome)
                 .ToList();
         }
+
+        // ***************************************************************
+        // ***** NOVO MÉTODO ABAIXO                 *****
+        // ***************************************************************
+
+        /// <summary>
+        /// Lista as peças aplicando filtros dinâmicos de pesquisa.
+        /// </summary>
+        /// <param name="metodo">O campo para filtrar ("Nome", "Fabricante", "BIN")</param>
+        /// <param name="filtro">O texto a ser pesquisado</param>
+        /// <returns>Uma lista de peças filtrada</returns>
+        public List<Peca> ListarPecasFiltradas(string metodo, string filtro)
+        {
+            // 1. Inicia a consulta (IQueryable)
+            // Incluímos as tabelas relacionadas para poder pesquisar nelas
+            IQueryable<Peca> query = _context.Pecas
+                                        .Include(p => p.IdFabricanteNavigation)
+                                        .Include(p => p.IdBinNavigation);
+
+            // 2. Aplica o filtro (WHERE), se houver um filtro
+            if (!string.IsNullOrWhiteSpace(filtro))
+            {
+                string filtroLower = filtro.ToLower();
+
+                switch (metodo)
+                {
+                    case "Nome":
+                        // Filtra pelo Nome da Peça (na tabela Peca)
+                        query = query.Where(p => p.Nome.ToLower().Contains(filtroLower));
+                        break;
+
+                    case "Fabricante":
+                        // Filtra pelo Nome do Fabricante (na tabela relacionada)
+                        query = query.Where(p => p.IdFabricanteNavigation.Nome.ToLower().Contains(filtroLower));
+                        break;
+
+                    case "BIN":
+                        // Filtra pelo Código do BIN (na tabela relacionada)
+                        // !! ATENÇÃO !!: Presumi que a propriedade se chama 'Codigo'. 
+                        // Se o nome na sua classe 'Bin' for outro (ex: 'NomeBin', 'Localizacao'), troque aqui.
+                        query = query.Where(p => p.IdBinNavigation.Codigo.ToLower().Contains(filtroLower));
+                        break;
+                }
+            }
+
+            // 3. Ordena e executa a consulta no banco (ToList)
+            return query.OrderBy(p => p.Nome).ToList();
+        }
+
+
+        // ***************************************************************
+        // ***** FIM DO NOVO MÉTODO (RESTO IGUAL)          *****
+        // ***************************************************************
+
 
         public List<Fabricante> ListarFabricantes()
         {

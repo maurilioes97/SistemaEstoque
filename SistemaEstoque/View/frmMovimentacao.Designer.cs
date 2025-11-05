@@ -44,6 +44,8 @@
             // 
             // cbPeca
             // 
+            cbPeca.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            cbPeca.AutoCompleteSource = AutoCompleteSource.ListItems;
             cbPeca.FormattingEnabled = true;
             cbPeca.Location = new Point(57, 9);
             cbPeca.Name = "cbPeca";

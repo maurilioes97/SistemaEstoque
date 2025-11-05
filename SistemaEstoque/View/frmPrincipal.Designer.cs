@@ -38,6 +38,7 @@
             registrarEntradaSaídaToolStripMenuItem = new ToolStripMenuItem();
             daToolStripMenuItem = new ToolStripMenuItem();
             sairToolStripMenuItem = new ToolStripMenuItem();
+            pesquisarToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -45,7 +46,7 @@
             // 
             menuStrip1.AutoSize = false;
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { cadastrosToolStripMenuItem, movimentaçãoToolStripMenuItem, daToolStripMenuItem, sairToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { cadastrosToolStripMenuItem, movimentaçãoToolStripMenuItem, pesquisarToolStripMenuItem, daToolStripMenuItem, sairToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(982, 52);
@@ -115,6 +116,13 @@
             sairToolStripMenuItem.Text = "&Sair";
             sairToolStripMenuItem.Click += sairToolStripMenuItem_Click;
             // 
+            // pesquisarToolStripMenuItem
+            // 
+            pesquisarToolStripMenuItem.Name = "pesquisarToolStripMenuItem";
+            pesquisarToolStripMenuItem.Size = new Size(84, 48);
+            pesquisarToolStripMenuItem.Text = "&Pesquisar";
+            pesquisarToolStripMenuItem.Click += pesquisarToolStripMenuItem_Click;
+            // 
             // frmPrincipal
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -145,5 +153,6 @@
         private ToolStripMenuItem registrarEntradaSaídaToolStripMenuItem;
         private ToolStripMenuItem daToolStripMenuItem;
         private ToolStripMenuItem sairToolStripMenuItem;
+        private ToolStripMenuItem pesquisarToolStripMenuItem;
     }
 }

@@ -62,7 +62,13 @@ namespace SistemaEstoque
         private void frmPrincipal_Load(object sender, EventArgs e)
         {
             // esconde ou mostra o botão cadastrar usuario
-            usuáriosToolStripMenuItem.Visible = SessaoUsuario.IsAdmin;
+            cadastrosToolStripMenuItem.Visible = SessaoUsuario.IsAdmin;
+        }
+
+        private void pesquisarToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmPesquisarPeca tela = new frmPesquisarPeca();
+            tela.ShowDialog();
         }
     }
 }
