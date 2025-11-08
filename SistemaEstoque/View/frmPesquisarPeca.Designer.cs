@@ -96,7 +96,7 @@
             // 
             btnRegistrarIO.Location = new Point(11, 669);
             btnRegistrarIO.Name = "btnRegistrarIO";
-            btnRegistrarIO.Size = new Size(944, 29);
+            btnRegistrarIO.Size = new Size(944, 57);
             btnRegistrarIO.TabIndex = 6;
             btnRegistrarIO.Text = "Movimentar Peça";
             btnRegistrarIO.UseVisualStyleBackColor = true;
