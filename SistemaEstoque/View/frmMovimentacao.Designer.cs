@@ -47,15 +47,15 @@
             cbPeca.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             cbPeca.AutoCompleteSource = AutoCompleteSource.ListItems;
             cbPeca.FormattingEnabled = true;
-            cbPeca.Location = new Point(57, 9);
+            cbPeca.Location = new Point(60, 12);
             cbPeca.Name = "cbPeca";
-            cbPeca.Size = new Size(367, 28);
+            cbPeca.Size = new Size(450, 28);
             cbPeca.TabIndex = 0;
             // 
             // lblPeca
             // 
             lblPeca.AutoSize = true;
-            lblPeca.Location = new Point(12, 12);
+            lblPeca.Location = new Point(15, 17);
             lblPeca.Name = "lblPeca";
             lblPeca.Size = new Size(39, 20);
             lblPeca.TabIndex = 1;
@@ -63,7 +63,7 @@
             // 
             // numQuantidade
             // 
-            numQuantidade.Location = new Point(57, 50);
+            numQuantidade.Location = new Point(58, 60);
             numQuantidade.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
             numQuantidade.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             numQuantidade.Name = "numQuantidade";
@@ -74,7 +74,7 @@
             // lblQuantidade
             // 
             lblQuantidade.AutoSize = true;
-            lblQuantidade.Location = new Point(14, 52);
+            lblQuantidade.Location = new Point(15, 62);
             lblQuantidade.Name = "lblQuantidade";
             lblQuantidade.Size = new Size(37, 20);
             lblQuantidade.TabIndex = 3;
@@ -83,7 +83,7 @@
             // lblObs
             // 
             lblObs.AutoSize = true;
-            lblObs.Location = new Point(13, 86);
+            lblObs.Location = new Point(14, 96);
             lblObs.Name = "lblObs";
             lblObs.Size = new Size(38, 20);
             lblObs.TabIndex = 4;
@@ -91,16 +91,16 @@
             // 
             // txtObservacao
             // 
-            txtObservacao.Location = new Point(57, 83);
+            txtObservacao.Location = new Point(58, 93);
             txtObservacao.Multiline = true;
             txtObservacao.Name = "txtObservacao";
-            txtObservacao.Size = new Size(367, 64);
+            txtObservacao.Size = new Size(452, 64);
             txtObservacao.TabIndex = 5;
             // 
             // btnRegistrarEntrada
             // 
             btnRegistrarEntrada.BackColor = Color.FromArgb(192, 255, 192);
-            btnRegistrarEntrada.Location = new Point(14, 157);
+            btnRegistrarEntrada.Location = new Point(15, 167);
             btnRegistrarEntrada.Name = "btnRegistrarEntrada";
             btnRegistrarEntrada.Size = new Size(175, 31);
             btnRegistrarEntrada.TabIndex = 6;
@@ -112,7 +112,7 @@
             // 
             btnRegistrarSaida.BackColor = Color.FromArgb(255, 192, 192);
             btnRegistrarSaida.ForeColor = Color.Black;
-            btnRegistrarSaida.Location = new Point(249, 157);
+            btnRegistrarSaida.Location = new Point(250, 167);
             btnRegistrarSaida.Name = "btnRegistrarSaida";
             btnRegistrarSaida.Size = new Size(175, 31);
             btnRegistrarSaida.TabIndex = 7;
@@ -125,16 +125,16 @@
             dgvHistorico.AllowUserToAddRows = false;
             dgvHistorico.AllowUserToDeleteRows = false;
             dgvHistorico.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvHistorico.Location = new Point(14, 246);
+            dgvHistorico.Location = new Point(15, 229);
             dgvHistorico.Name = "dgvHistorico";
             dgvHistorico.RowHeadersWidth = 51;
-            dgvHistorico.Size = new Size(956, 495);
+            dgvHistorico.Size = new Size(956, 512);
             dgvHistorico.TabIndex = 8;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(16, 221);
+            label1.Location = new Point(14, 206);
             label1.Name = "label1";
             label1.Size = new Size(202, 20);
             label1.TabIndex = 9;

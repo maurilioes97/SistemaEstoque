@@ -37,7 +37,7 @@ namespace SistemaEstoque
                     //VERIFICAR SE É ADMIN (ID == 1)
                     bool eAdmin = (usuario.IdUsuario == 1); // Assumindo que seu 'usuario' tem a prop 'Id'
 
-                    
+
                     // Nós passamos o ID, o Nome e o status de Admin
                     SessaoUsuario.IniciarSessao(usuario.IdUsuario, usuario.Nome, eAdmin);
                     MessageBox.Show($"Bem-vindo, {usuario.Nome}!");
@@ -58,6 +58,11 @@ namespace SistemaEstoque
         private void txtSenha_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

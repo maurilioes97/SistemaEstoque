@@ -36,9 +36,9 @@
             usuáriosToolStripMenuItem = new ToolStripMenuItem();
             movimentaçãoToolStripMenuItem = new ToolStripMenuItem();
             registrarEntradaSaídaToolStripMenuItem = new ToolStripMenuItem();
+            pesquisarToolStripMenuItem = new ToolStripMenuItem();
             daToolStripMenuItem = new ToolStripMenuItem();
             sairToolStripMenuItem = new ToolStripMenuItem();
-            pesquisarToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -63,37 +63,39 @@
             // fabricantesToolStripMenuItem
             // 
             fabricantesToolStripMenuItem.Name = "fabricantesToolStripMenuItem";
-            fabricantesToolStripMenuItem.Size = new Size(204, 26);
+            fabricantesToolStripMenuItem.Size = new Size(224, 26);
             fabricantesToolStripMenuItem.Text = "&Fabricantes";
             fabricantesToolStripMenuItem.Click += fabricantesToolStripMenuItem_Click;
             // 
             // prateleirasEBinsToolStripMenuItem
             // 
             prateleirasEBinsToolStripMenuItem.Name = "prateleirasEBinsToolStripMenuItem";
-            prateleirasEBinsToolStripMenuItem.Size = new Size(204, 26);
+            prateleirasEBinsToolStripMenuItem.Size = new Size(224, 26);
             prateleirasEBinsToolStripMenuItem.Text = "&Prateleiras e Bins";
             prateleirasEBinsToolStripMenuItem.Click += prateleirasEBinsToolStripMenuItem_Click;
             // 
             // peçasToolStripMenuItem
             // 
             peçasToolStripMenuItem.Name = "peçasToolStripMenuItem";
-            peçasToolStripMenuItem.Size = new Size(204, 26);
+            peçasToolStripMenuItem.Size = new Size(224, 26);
             peçasToolStripMenuItem.Text = "&Peças";
             peçasToolStripMenuItem.Click += peçasToolStripMenuItem_Click;
             // 
             // usuáriosToolStripMenuItem
             // 
             usuáriosToolStripMenuItem.Name = "usuáriosToolStripMenuItem";
-            usuáriosToolStripMenuItem.Size = new Size(204, 26);
+            usuáriosToolStripMenuItem.Size = new Size(224, 26);
             usuáriosToolStripMenuItem.Text = "&Usuários";
             usuáriosToolStripMenuItem.Click += usuáriosToolStripMenuItem_Click;
             // 
             // movimentaçãoToolStripMenuItem
             // 
             movimentaçãoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { registrarEntradaSaídaToolStripMenuItem });
+            movimentaçãoToolStripMenuItem.Enabled = false;
             movimentaçãoToolStripMenuItem.Name = "movimentaçãoToolStripMenuItem";
-            movimentaçãoToolStripMenuItem.Size = new Size(122, 48);
-            movimentaçãoToolStripMenuItem.Text = "&Movimentação";
+            movimentaçãoToolStripMenuItem.Size = new Size(44, 48);
+            movimentaçãoToolStripMenuItem.Text = "&I/O";
+            movimentaçãoToolStripMenuItem.Visible = false;
             // 
             // registrarEntradaSaídaToolStripMenuItem
             // 
@@ -101,6 +103,13 @@
             registrarEntradaSaídaToolStripMenuItem.Size = new Size(257, 26);
             registrarEntradaSaídaToolStripMenuItem.Text = "&Registrar Entrada / Saída";
             registrarEntradaSaídaToolStripMenuItem.Click += registrarEntradaSaídaToolStripMenuItem_Click;
+            // 
+            // pesquisarToolStripMenuItem
+            // 
+            pesquisarToolStripMenuItem.Name = "pesquisarToolStripMenuItem";
+            pesquisarToolStripMenuItem.Size = new Size(103, 48);
+            pesquisarToolStripMenuItem.Text = "&Movimentar";
+            pesquisarToolStripMenuItem.Click += pesquisarToolStripMenuItem_Click;
             // 
             // daToolStripMenuItem
             // 
@@ -115,13 +124,6 @@
             sairToolStripMenuItem.Size = new Size(48, 48);
             sairToolStripMenuItem.Text = "&Sair";
             sairToolStripMenuItem.Click += sairToolStripMenuItem_Click;
-            // 
-            // pesquisarToolStripMenuItem
-            // 
-            pesquisarToolStripMenuItem.Name = "pesquisarToolStripMenuItem";
-            pesquisarToolStripMenuItem.Size = new Size(84, 48);
-            pesquisarToolStripMenuItem.Text = "&Pesquisar";
-            pesquisarToolStripMenuItem.Click += pesquisarToolStripMenuItem_Click;
             // 
             // frmPrincipal
             // 

@@ -1,7 +1,5 @@
-﻿// Em: SistemaEstoque.View/frmPesquisarPeca.cs
-
-using SistemaEstoque.Model;
-using SistemaEstoque.Model.Controllers; // <<< ADICIONE ESTE using
+﻿using SistemaEstoque.Model;
+using SistemaEstoque.Model.Controllers;
 using SistemaEstoque.Model.Services;
 using System;
 using System.Collections.Generic;
@@ -17,36 +15,24 @@ namespace SistemaEstoque
 {
     public partial class frmPesquisarPeca : Form
     {
-        // Variáveis para o Contexto e o Controller
-        private readonly EstoquePecasContext _context;
-        private readonly PecaController _pecaController;
+        // --- REMOVIDO ---
+        // As variáveis de Contexto e Controller foram removidas daqui
+        // para evitar problemas de cache do Entity Framework.
+        // Elas serão criadas "sob demanda" dentro do AplicarFiltro().
 
         public frmPesquisarPeca()
         {
             InitializeComponent();
 
-            // Inicializa o contexto e o controller
-            // (Seu formulário principal pode passar o _context,
-            // mas esta é a forma simples de garantir que ele exista)
-            try
-            {
-                _context = new EstoquePecasContext();
-                _pecaController = new PecaController(_context);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Erro ao conectar ao banco de dados: " + ex.Message,
-                                "Erro Crítico", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                // Fecha o formulário se não puder conectar
-                this.Load += (s, e) => this.Close();
-            }
+            // --- REMOVIDO ---
+            // A inicialização do _context foi removida daqui.
         }
 
         // Evento LOAD do formulário
         private void frmPesquisarPeca_Load(object sender, EventArgs e)
         {
-            // Só executa se o controller foi inicializado com sucesso
-            if (_pecaController == null) return;
+            // --- REMOVIDO ---
+            // O 'if (_pecaController == null)' foi removido.
 
             // 1. Configura a ComboBox de Filtro
             cmbMetodoFiltro.Items.Clear();
@@ -74,33 +60,50 @@ namespace SistemaEstoque
         /// </summary>
         private void AplicarFiltro()
         {
-            // Garante que o controller existe antes de tentar usar
-            if (_pecaController == null) return;
-
-            try
+            // --- MUDANÇA PRINCIPAL ---
+            // O Contexto e o Controller são criados AQUI, dentro de um 'using'.
+            // Isso garante que o contexto é novo (sem cache) e é destruído
+            // logo após o uso, sempre buscando dados novos do banco.
+            using (var context = new EstoquePecasContext())
             {
-                // 1. Pega o texto da pesquisa
-                string filtro = txtPesquisa.Text;
+                var pecaController = new PecaController(context);
 
-                // 2. Pega o método de filtro selecionado
-                string metodo = cmbMetodoFiltro.SelectedItem.ToString();
+                try
+                {
+                    string filtro = txtPesquisa.Text;
+                    string metodo = cmbMetodoFiltro.SelectedItem.ToString();
 
-                // 3. [MUDANÇA PRINCIPAL]
-                // Chama o CONTROLLER para buscar os dados filtrados DO BANCO
-                // Não usamos mais 'listaCompletaDePecas'
-                List<Peca> pecasFiltradas = _pecaController.ListarPecasFiltradas(metodo, filtro);
+                    // 1. Busca as peças (usando o controller local 'pecaController')
+                    List<Peca> pecasFiltradas = pecaController.ListarPecasFiltradas(metodo, filtro);
 
-                // 4. Atualiza o DataGridView
-                dgvResultados.DataSource = null;
-                dgvResultados.DataSource = pecasFiltradas;
+                    // 2. Transforme (achate) a lista para o grid
+                    var dadosParaGrid = pecasFiltradas.Select(p => new
+                    {
+                        // Colunas da 'Peca' que você quer
+                        p.IdPeca,
+                        p.Nome,
+                        p.Quantidade,
+                        p.EstoqueMinimo,
 
-                // 5. (Opcional) Configura as colunas do DataGridView
-                ConfigurarColunasGrid();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Erro ao aplicar filtro: " + ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+                        // Colunas dos objetos relacionados
+                        Fabricante = p.IdFabricanteNavigation?.Nome,
+                        Bin = p.IdBinNavigation?.Codigo
+
+                    }).ToList();
+
+                    // 3. Atualiza o DataGridView com os DADOS NOVOS
+                    dgvResultados.DataSource = null;
+                    dgvResultados.DataSource = dadosParaGrid;
+
+                    // 4. Configura as colunas
+                    ConfigurarColunasGrid();
+                }
+                catch (Exception ex)
+                {
+                    // Se o banco falhar na primeira carga (no Load), o usuário verá o erro
+                    MessageBox.Show("Erro ao aplicar filtro: ".PadRight(10) + ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            } // O 'context' é destruído aqui automaticamente.
         }
 
         /// <summary>
@@ -109,23 +112,6 @@ namespace SistemaEstoque
         private void ConfigurarColunasGrid()
         {
             if (dgvResultados.DataSource == null) return;
-
-            // Oculta colunas de navegação do EF
-            if (dgvResultados.Columns.Contains("IdFabricanteNavigation"))
-                dgvResultados.Columns["IdFabricanteNavigation"].Visible = false;
-
-            if (dgvResultados.Columns.Contains("IdBinNavigation"))
-                dgvResultados.Columns["IdBinNavigation"].Visible = false;
-
-            if (dgvResultados.Columns.Contains("MovimentacaoEstoques"))
-                dgvResultados.Columns["MovimentacaoEstoques"].Visible = false;
-
-            // Oculta colunas de ID que o usuário não precisa ver
-            if (dgvResultados.Columns.Contains("IdFabricante"))
-                dgvResultados.Columns["IdFabricante"].Visible = false;
-
-            if (dgvResultados.Columns.Contains("IdBin"))
-                dgvResultados.Columns["IdBin"].Visible = false;
 
             // Renomeia colunas para ficarem mais amigáveis
             if (dgvResultados.Columns.Contains("IdPeca"))
@@ -136,15 +122,55 @@ namespace SistemaEstoque
 
             if (dgvResultados.Columns.Contains("EstoqueMinimo"))
                 dgvResultados.Columns["EstoqueMinimo"].HeaderText = "Est. Mínimo";
+
+            if (dgvResultados.Columns.Contains("Quantidade"))
+                dgvResultados.Columns["Quantidade"].HeaderText = "Qtde. Atual";
+
+            // --- ADICIONAMOS AS NOVAS COLUNAS ---
+            if (dgvResultados.Columns.Contains("Fabricante"))
+                dgvResultados.Columns["Fabricante"].HeaderText = "Fabricante";
+
+            if (dgvResultados.Columns.Contains("Bin"))
+                dgvResultados.Columns["Bin"].HeaderText = "Local (BIN)";
+
+            // (Opcional) Faz as colunas preencherem o espaço
+            dgvResultados.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
 
-        // Não se esqueça de liberar o Contexto quando o formulário fechar
-        // para evitar vazamento de memória.
-        private void frmPesquisarPeca_FormClosed(object sender, FormClosedEventArgs e)
+        // --- REMOVIDO ---
+        // O método 'frmPesquisarPeca_FormClosed' foi removido
+        // pois não há mais um '_context' global para destruir.
+
+        private void btnRegistrarIO_Click(object sender, EventArgs e)
         {
-            _context?.Dispose();
-        }
+            // 1. Verifica se tem uma linha selecionada
+            if (dgvResultados.CurrentRow == null)
+            {
+                MessageBox.Show("Por favor, selecione uma peça na tabela.", "Aviso",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
-        // Seus outros métodos (ex: duplo-clique no grid) viriam aqui...
+            try
+            {
+                int idSelecionado = Convert.ToInt32(dgvResultados.CurrentRow.Cells["IdPeca"].Value);
+
+                frmMovimentacao frmIO = new frmMovimentacao(idSelecionado);
+
+                // 1. ABRE A TELA DE I/O E "PAUSA" ESTE CÓDIGO
+                frmIO.ShowDialog();
+
+                // 2. --- AGORA ISTO VAI FUNCIONAR ---
+                // QUANDO A TELA DE I/O FECHA, O CÓDIGO CONTINUA DAQUI.
+                // Chamamos o 'AplicarFiltro()', que criará um NOVO CONTEXTO
+                // e buscará os dados atualizados do banco.
+                AplicarFiltro();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro ao tentar abrir formulário de I/O: " + ex.Message);
+            }
+        }
     }
 }
+

@@ -33,6 +33,7 @@
             txtLogin = new TextBox();
             txtSenha = new TextBox();
             btnLogin = new Button();
+            btnExit = new Button();
             SuspendLayout();
             // 
             // lblLogin
@@ -73,17 +74,28 @@
             // 
             btnLogin.Location = new Point(342, 360);
             btnLogin.Name = "btnLogin";
-            btnLogin.Size = new Size(333, 65);
+            btnLogin.Size = new Size(162, 65);
             btnLogin.TabIndex = 4;
             btnLogin.Text = "Entrar";
             btnLogin.UseVisualStyleBackColor = true;
             btnLogin.Click += btnLogin_Click;
+            // 
+            // btnExit
+            // 
+            btnExit.Location = new Point(513, 360);
+            btnExit.Name = "btnExit";
+            btnExit.Size = new Size(162, 65);
+            btnExit.TabIndex = 5;
+            btnExit.Text = "Sair";
+            btnExit.UseVisualStyleBackColor = true;
+            btnExit.Click += btnExit_Click;
             // 
             // frmLogin
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(982, 753);
+            Controls.Add(btnExit);
             Controls.Add(btnLogin);
             Controls.Add(txtSenha);
             Controls.Add(txtLogin);
@@ -103,5 +115,6 @@
         private TextBox txtLogin;
         private TextBox txtSenha;
         private Button btnLogin;
+        private Button btnExit;
     }
 }

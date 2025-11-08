@@ -34,6 +34,7 @@
             label1 = new Label();
             label2 = new Label();
             btnPesquisar = new Button();
+            btnRegistrarIO = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvResultados).BeginInit();
             SuspendLayout();
             // 
@@ -91,11 +92,22 @@
             btnPesquisar.UseVisualStyleBackColor = true;
             btnPesquisar.Click += btnPesquisar_Click;
             // 
+            // btnRegistrarIO
+            // 
+            btnRegistrarIO.Location = new Point(11, 669);
+            btnRegistrarIO.Name = "btnRegistrarIO";
+            btnRegistrarIO.Size = new Size(944, 29);
+            btnRegistrarIO.TabIndex = 6;
+            btnRegistrarIO.Text = "Movimentar Peça";
+            btnRegistrarIO.UseVisualStyleBackColor = true;
+            btnRegistrarIO.Click += btnRegistrarIO_Click;
+            // 
             // frmPesquisarPeca
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(982, 753);
+            Controls.Add(btnRegistrarIO);
             Controls.Add(btnPesquisar);
             Controls.Add(label2);
             Controls.Add(label1);
@@ -119,5 +131,6 @@
         private Label label1;
         private Label label2;
         private Button btnPesquisar;
+        private Button btnRegistrarIO;
     }
 }

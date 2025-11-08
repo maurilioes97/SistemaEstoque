@@ -12,17 +12,47 @@ namespace SistemaEstoque
     {
         private int idUsuarioLogado = 1;
 
+        // --- NOVO ---
+        // Variável para guardar o ID que veio do outro formulário
+        private int? pecaIDParaCarregar = null;
+
+        // Seu construtor padrão (não mexa)
         public frmMovimentacao()
         {
             InitializeComponent();
         }
 
-        private void frmMovimentacao_Load(object sender, EventArgs e)
+        // --- NOVO ---
+        // Crie este novo construtor que aceita um ID
+        public frmMovimentacao(int pecaID)
         {
-            CarregarComboBoxPecas();
-            CarregarHistorico();
+            InitializeComponent();
+
+            // Guarda o ID que recebemos
+            this.pecaIDParaCarregar = pecaID;
         }
 
+        // --- ALTERADO ---
+        // Ajuste leve no seu evento Load
+        private void frmMovimentacao_Load(object sender, EventArgs e)
+        {
+            // 1. Carrega a ComboBox (como você já fazia)
+            CarregarComboBoxPecas();
+
+            // 2. Carrega o Histórico (como você já fazia)
+            CarregarHistorico();
+
+            // 3. --- NOVO ---
+            // Se um ID foi passado (ou seja, se 'pecaIDParaCarregar' não for nulo)
+            if (this.pecaIDParaCarregar.HasValue)
+            {
+                // Define o item selecionado na ComboBox
+                // Estamos usando 'SelectedValue' porque você definiu 'ValueMember = "IdPeca"'
+                cbPeca.SelectedValue = this.pecaIDParaCarregar.Value;
+            }
+        }
+
+        // Seu método CarregarComboBoxPecas (sem alterações)
         private void CarregarComboBoxPecas()
         {
             try
@@ -118,6 +148,7 @@ namespace SistemaEstoque
 
                 // Recarrega o histórico COMPLETO
                 CarregarHistorico();
+                this.Close();
             }
             catch (Exception ex)
             {

@@ -56,7 +56,7 @@ namespace SistemaEstoque
 
         private void sairToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            Application.Exit();
+            Application.Restart();
         }
 
         private void frmPrincipal_Load(object sender, EventArgs e)
